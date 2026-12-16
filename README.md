@@ -1,52 +1,55 @@
 # 🤖 Kaizen: SHS Expert Guide Chatbot
 
-> **"Kaizen" (改善)** is a Japanese philosophy focused on **continuous, incremental improvement** in productivity, efficiency, and quality. It is centered around the idea of **continuous learning** and growth.
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express.js](https://img.shields.io/badge/Express.js-000000?style=for-the-badge&logo=express&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Google_Gemini_3_Flash-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
 
-**Kaizen** is an AI-powered expert guide designed to provide seamless, accurate information regarding the Senior High School experience of **Luke Joseph Renacido** at **Jesus Reigns Christian Academy (JRCA)**. By embodying the philosophy of continuous improvement, this chatbot ensures that information is delivered with precision, clarity, and constant reliability.
+> **"Kaizen" (改善)** is a Japanese philosophy centered on **continuous, incremental improvement** in quality, efficiency, and learning.
 
----
-
-## 🚀 What does it do?
-
-Kaizen acts as a specialized knowledge assistant. It is "grounded" in a specific dataset (`shs_data.txt`), meaning it only provides facts verified within that knowledge base.
-
-* **Curriculum Guidance:** Explains specific subjects taken across STEM strands in Grades 11 and 12.
-* **Academic History:** Provides details on enrollment years and graduation milestones.
-* **Achievement Tracking:** Highlights academic honors and specialized project rankings.
-* **Navigational Aid:** Offers precise commuting instructions from TUP Manila to the JRCA campus.
-* **Strict Logic:** It is programmed to avoid hallucinations; if a question falls outside its programmed knowledge, it maintains integrity by stating its limitations.
+A domain-specific AI assistant built with **Node.js, Express.js, and the Google Gemini 3 Flash API**, strictly grounded in a verified local dataset (`shs_data.txt`) to deliver accurate Senior High School academic, curriculum, and campus navigation guidance for **Luke Joseph Renacido** at **Jesus Reigns Christian Academy (JRCA)**.
 
 ---
 
-## 🛠️ Technical Stack
+## 🚀 Overview
 
-* **Frontend:** HTML5, CSS3, and Vanilla JavaScript.
-* **Backend:** Node.js with Express.js.
-* **AI Engine:** Google Gemini 3 Flash (via Google AI SDK).
-* **Deployment:** Hosted on **Render** (Web Service).
+General-purpose LLMs often hallucinate or fabricate details when asked specific institutional or personal background questions. **Kaizen** solves this by pairing a lightweight full-stack web architecture with strict prompt-grounding guardrails—answering only from its verified knowledge base (`shs_data.txt`) and transparently declining out-of-scope queries.
 
 ---
 
-## 📱 Chatbot UI & Usage
+## ✨ Key Features
 
-The interface is designed for simplicity and readability, mirroring a modern messaging application.
+- **Strict Prompt-Grounding Guardrails:** Constrains Gemini 3 Flash responses strictly to verified facts inside `shs_data.txt`, eliminating hallucinations on out-of-scope questions.
+- **Domain-Specific Knowledge Coverage:**
+  - **Curriculum & Academic History:** Details STEM strand subjects across Grades 11–12, enrollment timelines, and graduation milestones.
+  - **Achievements & Rankings:** Surfaces academic honors and specialized project rankings.
+  - **Campus Navigation:** Provides step-by-step commuting directions from TUP Manila to the JRCA campus.
+- **Responsive Messaging Interface:**
+  - Renders structured HTML responses with bold headers and clean bullet points for fast readability.
+  - Handles asynchronous API requests with a live `"Kaizen is thinking..."` processing indicator and automatic scroll-to-latest behavior.
+- **Cloud-Hosted Web Service:** Deployed live on **Render** for continuous, reliable browser access.
 
-### **How to Use:**
-1. **Input Field:** Type your query into the chat bar at the bottom.
-2. **Smart Formatting:** The UI renders AI responses in **Clean HTML**. You will see **Bold Headers** for categories and clear bullet points (•) for lists to ensure high readability.
-3. **Real-time Feedback:** A "Kaizen is thinking..." indicator appears while the Gemini AI processes your request against the knowledge base.
-4. **Auto-Scroll:** The chat automatically stays at the most recent message for a smooth conversational flow.
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend:** HTML5, CSS3, Vanilla JavaScript (ES6+)
+- **Backend:** Node.js, Express.js
+- **AI Engine & Guardrails:** Google Gemini 3 Flash (Google AI SDK), Prompt-Grounded Context Injection
+- **Deployment:** Render (Web Service)
 
 ---
 
 ## 📂 Project Structure
 
 ```text
+kaizen-chatbot/
 ├── public/
-│   ├── index.html    # The main UI structure
-│   ├── script.js     # Frontend logic and API handling
-│   └── styles.css    # Custom styling and animations
-├── server.js         # Express server & Gemini AI integration
-├── shs_data.txt      # The Knowledge Base (The "Brain")
-├── .env              # API Key storage (Local only)
-└── package.json      # Dependencies and scripts
+│   ├── index.html    # Main chat interface layout
+│   ├── script.js     # Asynchronous API requests, HTML rendering & auto-scroll
+│   └── styles.css    # Responsive chat styling and animations
+├── server.js         # Express server, prompt guardrails & Gemini API integration
+├── shs_data.txt      # Verified local knowledge base
+├── .env              # Environment variables & Gemini API key (local only)
+└── package.json      # Dependencies and start scripts
